@@ -64,7 +64,7 @@ def main(path):
     now, got, failed = datetime.now(timezone.utc), [], []
     for name, url, site in FEEDS:
         try:
-            q = urllib.request.Request(url, headers={"User-Agent": "StillwaterHeadlines/1.0", "Accept": "application/rss+xml, application/xml"})
+            q = urllib.request.Request(url, headers={"User-Agent": "StillwaterHeadlines/1.0", "Accept": "*/*"})
             with urllib.request.urlopen(q, timeout=20) as r:
                 raw = r.read(3_000_000)
             items = parse(raw, name, site, now)
