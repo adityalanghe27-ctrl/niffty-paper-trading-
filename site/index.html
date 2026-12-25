@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nifty paper trading</title>
+<meta name="claude:search" content="A paper trading website that tests simple Nifty 50 rules with fake money. It shows a chart of past results, four live practice accounts racing from the same start, the latest market signal, any trade waiting for approval, and a trade log. Deep green with white and coral.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a17);--ink:light-dark(#10211d,#eef5f2);--soft:light-dark(#50625c,#a9bbb5);--line:light-dark(#d5dfdb,#29403a);--deep:#0c4a3e;--mint:#8fe3c0;--hot:#ff7a59;--tint:light-dark(#eaf4f0,#12312a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5.5vw,76px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,p{margin:0}h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(32px,4vw,42px)}h3{font-size:18px}p{max-width:64ch}.soft{color:var(--soft)}
+a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.top{background:var(--deep);color:#fff}nav{display:flex;flex-wrap:wrap;gap:0 24px;padding:8px max(5vw,16px)}
+nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}nav a:first-child{font-weight:600;margin-right:auto}nav a:hover{text-decoration:underline}
+.hero{padding-top:clamp(20px,3vw,40px)}.lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(24px,5vw,72px);align-items:end}
+.lead p{color:#d3e8e0}#past{display:block;width:100%;height:clamp(260px,34vw,400px);margin-top:28px}#past text{font:500 14px "Red Hat Text",system-ui,sans-serif;fill:#d3e8e0}
+.cap{font-size:14px;color:#bcd8ce;margin-top:12px;max-width:none}
+@media(max-width:700px){.lead{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="top"><nav aria-label="Main"><a href="#top">Nifty paper trading</a><a href="#accounts">Accounts</a><a href="#approval">Approval</a><a href="#log">Log</a></nav>
+<header class="band hero" id="top"><div class="in">
+<div class="lead"><h1>Can a simple rule beat just holding the Nifty 50?</h1><p>Not in our past tests. The rules fell less in bad times but ended with less money. Now we test them on prices nobody has seen, with fake money.</p></div>
+<svg id="past" role="img" aria-label="Past test from 2019 to 2026. Holding the Nifty 50 ended highest, the 100% or 50% rule second, and the 100% or cash rule lowest."></svg>
+<p class="cap">Past test: ₹1 lakh from January 2019 to December 2026, after assumed costs and tax on trades made. Selling everything at the end would add more tax, leaving about ₹2.29, ₹2.05 and ₹1.84 lakh.</p>
+</div></header></div>
+
+<main>
+<style>
+.head{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:end}.lanes{margin-top:28px}
+.lane{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 128px;gap:8px 24px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.lane p{font-size:15px}.track{height:28px;background:var(--tint);position:relative}.track i{position:absolute;inset:0 auto 0 0;background:var(--c)}.track::after{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.num{text-align:right;font-variant-numeric:tabular-nums}.num b{display:block;font-size:20px}.num span{font-size:14px;color:var(--soft)}
+@media(max-width:700px){.lane{grid-template-columns:minmax(0,1fr) auto}.track{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band" id="accounts"><div class="in">
+<div class="head"><h2>Four accounts, same start</h2><p class="soft" id="when">Loading the record…</p></div>
+<div class="lanes" id="lanes"></div>
+<p class="soft" style="font-size:15px;margin-top:16px">Fake money. The upright line marks the ₹1,00,000 start.</p>
+</div></section>
+
+<style>
+.ap{background:var(--tint)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,6vw,88px)}.two h2{margin-bottom:16px}.two p+p{margin-top:12px}
+.big{font:700 clamp(40px,6vw,60px)/1 "Red Hat Display",system-ui,sans-serif;margin:4px 0 12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:20px;background:var(--hot);color:#2a0d04;font-weight:600;text-decoration:none}.btn:hover{background:#ff9176}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ap" id="approval"><div class="in two">
+<div><h2>Market signal</h2><p class="big" id="gap"></p><p id="sig"></p><p class="soft">Checked once a month, at the last close.</p></div>
+<div><h2 id="pt">Trade approval</h2><div id="prop"></div></div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;margin-top:24px}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:15px;color:var(--soft);font-weight:500}td:last-child,th:last-child{text-align:right;padding-right:0}
+@media(max-width:600px){table{font-size:14px}th,td{padding-right:10px}}
+</style>
+<section class="band" id="log"><div class="in"><h2>Trade log</h2><div id="trades"></div></div></section>
+
+<style>
+footer{background:var(--deep);color:#fff}footer p{color:#d3e8e0;max-width:none}.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,56px);margin:28px 0 36px}.rules p{margin-top:6px}
+@media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}}
+</style>
+</main>
+<footer class="band"><div class="in"><h2>What a rule must do to pass</h2>
+<div class="rules"><div><h3>Match the index</h3><p>Earn at least as much as holding the Nifty 50, after costs and tax.</p></div><div><h3>Limit the fall</h3><p>Never drop more than 25% from its highest value.</p></div><div><h3>Take enough time</h3><p>These rules trade about twice a year, so a few good months prove nothing.</p></div></div>
+<p style="font-size:14px">Assumes 0.2% cost per trade, 1.2% yearly dividends, 5% interest on cash and simplified tax. Account values are before tax on units still held. Prices come from Yahoo Finance. Nothing here is a real trade or investment advice.</p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n};
+const day=s=>new Date(s+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),rs=v=>'₹'+Math.round(v).toLocaleString('en-IN'),pc=v=>(v>0?'+':'')+(v*100).toFixed(1)+'%';
+const A={hold:['Hold the index','Buys once and keeps it','#1f9d78'],half:['100% or 50% rule','Drops to half when the market is weak','#ff7a59'],cash:['100% or cash rule','Leaves the market when it is weak','#5b8def'],mine:['Your account','Follows the 50% rule, only when you approve','#e0a100']};
+const get=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+get('past.json').then(p=>{
+ const svg=$('past'),S=[['hold','Hold','#ffffff'],['half','100% or 50%','#ff9a80'],['cash','100% or cash','#8fe3c0']];
+ const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,r=W<600?92:170,l=4,t=14,b=28,n=p.dates.length,lo=80000,hi=Math.max(...p.hold,...p.half,...p.cash)*1.03;
+  const x=i=>l+i/(n-1)*(W-l-r),y=v=>t+(hi-v)/(hi-lo)*(H-t-b);let o='';
+  for(const v of[1e5,15e4,2e5,25e4])if(v<hi)o+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="#fff" opacity=".18"/><text x="${l}" y="${y(v)+(v==1e5?19:-6)}" opacity=".8">₹${v/1e5} lakh</text>`;
+  p.dates.forEach((d,i)=>{const Y=+d.slice(0,4);if(d.slice(5,7)=='01'&&Y>2019&&(W>600||Y%2==0))o+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${Y}</text>`});
+  for(const[k,,c]of S)o+=`<polyline fill="none" stroke="${c}" stroke-width="${k=='hold'?3.5:2.5}" stroke-linejoin="round" points="${p[k].map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"/>`;
+  for(const[k,m,c]of S){const Y=y(p[k][n-1]);o+=`<circle cx="${x(n-1)}" cy="${Y}" r="4.5" fill="${c}"/><text x="${x(n-1)+12}" y="${Y+5}" style="fill:${c}">${W<600?'':m+' '}₹${(p[k][n-1]/1e5).toFixed(2)} L</text>`}
+  svg.innerHTML=o};
+ const ro=new ResizeObserver(draw);ro.observe(svg)}).catch(()=>{$('past').remove()});
+get('state.json').then(s=>{
+ const h=s.history,z=h[h.length-1];$('when').textContent=`Started ${day(s.start)}. Prices to ${day(s.last_date)}.`;
+ const span=Math.max(.05,...h.flatMap(q=>Object.keys(A).map(k=>Math.abs(q[k]/1e5-1))))*1.1;
+ for(const[k,[n,d,c]]of Object.entries(A)){const r=z[k]/1e5-1,L=el('div',null,'lane'),a=el('div'),t=el('div',null,'track'),i=el('i'),m=el('div',null,'num');
+  a.append(el('h3',n),el('p',d,'soft'));i.style.width=50+r/span*50+'%';L.style.setProperty('--c',c);t.append(i);m.append(el('b',rs(z[k])),el('span',pc(r)));L.append(a,t,m);$('lanes').append(L)}
+ const g=s.signal;$('gap').textContent=pc(g.gap);$('sig').textContent=`On ${day(g.date)} the Nifty 50 closed ${g.above?'above':'below'} its 200-day average. The rules say ${g.above?'be fully invested':'hold less'}.`;
+ const P=$('prop'),w=s.proposals.filter(p=>p.status=='waiting').pop(),ok=s.proposals.filter(p=>p.status=='approved').pop();
+ if(w){$('pt').textContent='One trade needs your decision';P.append(el('p',`Move your account to ${w.target*100}% in the Nifty 50.`),el('p',`Proposed ${day(w.made)}. If you approve, it fills at the close of the next trading day after that. Until then, your account stays as it is.`,'soft'));
+  if(/^[\w.-]+\/[\w.-]+$/.test(s.repo)){const b=el('a','Approve or reject on GitHub','btn');b.href=`https://github.com/${s.repo}/actions/workflows/paper.yml`;P.append(b,el('p','Choose Run workflow, then approve or reject. Only the owner can do this.','soft'))}else P.append(el('p','The approve button appears once this site runs on GitHub.','soft'))}
+ else P.append(el('p',ok?`You approved a move to ${ok.target*100}%. It fills at the next trading day's close.`:'Nothing is waiting for you.'));
+ const T=$('trades');if(!s.trades.length)T.append(Object.assign(el('p','No trades yet. The first three fill at the next trading day\'s close.','soft'),{style:'margin-top:16px'}));
+ else{const t=el('table'),r=t.insertRow();['Date','Account','Now invested','Amount'].forEach(x=>r.append(el('th',x)));s.trades.slice(-30).reverse().forEach(q=>{const r=t.insertRow();[day(q.d),A[q.account][0],q.target*100+'%',rs(q.amount)].forEach(x=>r.append(el('td',x)))});T.append(t)}
+}).catch(()=>{$('when').textContent='The record could not be loaded. Try again later.'});
+}</script></body></html>

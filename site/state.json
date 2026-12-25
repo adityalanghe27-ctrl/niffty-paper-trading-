@@ -1,0 +1,66 @@
+{
+ "start": "2026-12-24",
+ "last_date": "2026-12-24",
+ "last_close": 25280.400390625,
+ "signal": {
+  "date": "2026-11-30",
+  "above": true,
+  "gap": 0.08937065074060424
+ },
+ "history": [
+  {
+   "d": "2026-12-24",
+   "hold": 100000.0,
+   "cash": 100000.0,
+   "half": 100000.0,
+   "mine": 100000.0
+  }
+ ],
+ "trades": [],
+ "proposals": [
+  {
+   "id": 1,
+   "made": "2026-12-24",
+   "target": 1.0,
+   "signal": {
+    "date": "2026-11-30",
+    "above": true,
+    "gap": 0.08937065074060424
+   },
+   "status": "waiting"
+  }
+ ],
+ "accounts": {
+  "hold": {
+   "cash": 100000.0,
+   "lots": [],
+   "loss": 0.0,
+   "target": 0.0
+  },
+  "cash": {
+   "cash": 100000.0,
+   "lots": [],
+   "loss": 0.0,
+   "target": 0.0
+  },
+  "half": {
+   "cash": 100000.0,
+   "lots": [],
+   "loss": 0.0,
+   "target": 0.0
+  },
+  "mine": {
+   "cash": 100000.0,
+   "lots": [],
+   "loss": 0.0,
+   "target": 0.0
+  }
+ },
+ "due": {
+  "hold": 1.0,
+  "cash": 1.0,
+  "half": 1.0
+ },
+ "updated": "2026-12-25T13:00+00:00",
+ "repo": ""
+}
