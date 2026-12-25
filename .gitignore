@@ -2,3 +2,4 @@
 __pycache__/
 *.tmp
 site/picks.json
+site/tradable.json
