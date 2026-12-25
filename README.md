@@ -1,6 +1,6 @@
-# Nifty paper trading
+# Kasauti
 
-Tests simple trading rules with fake money. There is no broker connection and no code that can place a real order.
+Tests trading ideas for the Indian market with fake money before any real money. A kasauti is the stone used to test gold. There is no broker connection and no code that can place a real order.
 
 - `engine.py` updates four fake accounts from the daily Nifty 50 close.
 - `site/` is the website. `site/state.json` is the full record.

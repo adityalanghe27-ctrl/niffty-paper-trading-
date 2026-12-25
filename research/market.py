@@ -169,7 +169,7 @@ def report(p, ix):
               S.yearly.quantile([.05, .95]).round(4).tolist())
 
 
-def stress(p, ix, names):
+def stress(p, ix):
     """Attempts to break the result. None of these is used to choose a setting."""
     global FEE
     end = str(p["ix"][-1].date())
@@ -181,8 +181,6 @@ def stress(p, ix, names):
     print("by year, Nifty without dividends:", (n / n.shift(1).fillna(ix[SPLIT:].iloc[0]) - 1).round(3).to_dict())
     g = t.gain.sort_values(ascending=False)
     print("share of all trading gain from best 5, 10, 20 trades:", [round(g.iloc[:k].sum() / g.sum(), 2) for k in (5, 10, 20)])
-    b = t.loc[g.index[:12]]
-    print("largest winners:", [(names[j], str(p["ix"][a].date()), round(x, 2)) for a, j, x in zip(b.buy, b.stock, b.ret)])
     base = FEE
     for fee in (0.006, 0.01):
         FEE = fee
@@ -207,4 +205,4 @@ if __name__ == "__main__":
         sys.exit(f"Stopped: prices for only {o['Close'].shape[1]} of {len(names)} shares")
     q = prepare(o)
     report(q, ix)
-    stress(q, ix, list(o["Close"].columns))
+    stress(q, ix)
