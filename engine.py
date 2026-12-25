@@ -6,8 +6,8 @@ Accounts, each starting with Rs 1,00,000 of fake money:
   half  Rule C: 100% invested above the 200-day average at month-end, otherwise 50%
   mine  follows Rule C, but only trades the owner approves
 
-A month-end signal is acted on at the next trading day's close. An approved trade fills at the first close after
-the approval. Nothing is ever filled at a price that was already known.
+A month-end signal is acted on at the next trading day's close. An approved trade fills at the close of
+the first trading day after the day of approval. Nothing is ever filled at a price that was already known.
 """
 import argparse
 import json

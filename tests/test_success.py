@@ -26,6 +26,10 @@ class T(unittest.TestCase):
         mid, full = cut(s + 20), cut(900)
         done = mid[mid.state == "finished"]
         np.testing.assert_allclose(done.ret, full.loc[done.index].ret)
+        o = {c: v.copy() for c, v in self.o.items()}; j = int(full.index[full.ret > 0][0])
+        for c in o: o[c].iloc[s + 4:, j] = np.nan
+        self.assertLess(q.follow(m.prepare(o), self.ix, s).set_index("j").ret[j], -.3)
+        x = a.trades(m.prepare(o), self.ix, s).set_index("j"); self.assertLess(x.ret[j], -.3)
         z = q.summary(mid.reset_index(), "x"); self.assertEqual(z["trades"], z["open"] + z["finished"] + z["waiting"])
 
 

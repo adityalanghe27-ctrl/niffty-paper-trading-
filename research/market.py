@@ -20,6 +20,7 @@ import pandas as pd
 PLACES, HOLD, RISK, CAP, STOP, FEE, CASH = 5, 42, 0.01, 0.20, 3.0, 0.003, 0.05
 MIN_VALUE, MIN_PRICE = 1e8, 20.0
 SPLIT = "2019-01-01"
+DEAD = 10      # trading days without a price before a share counts as stopped
 LIST = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
 
 

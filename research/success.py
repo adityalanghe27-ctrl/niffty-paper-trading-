@@ -1,8 +1,10 @@
 """Success rate agent: how often the "strong rising stocks" trade really worked. Prints and saves totals only.
 
 past   every finished month-end trade, by the year it started
-live   groups of trades recorded from 24 December 2026, then at every month-end. A trade counts as a success if it made
-       money after costs. It is finished when it hits its exit price or reaches 42 trading days. Nothing is removed.
+live   groups of trades recorded at every month-end from 31 December 2026. A trade counts as a success if it made
+       money after costs. It is finished when it hits its exit price or reaches 42 trading days. The first count of
+       each group is kept. Trades that later vanish from the price data are shown as unresolved, never as wins.
+       Groups overlap and move together, so the number of groups matters more than the number of trades.
 """
 import json
 from pathlib import Path
@@ -11,7 +13,7 @@ import pandas as pd
 import analysts as a
 import market as m
 
-FIRST = "2026-12-24"
+FIRST = "2026-12-31"
 FILE = Path(__file__).resolve().parents[1] / "site" / "success.json"
 
 
@@ -39,6 +41,8 @@ def follow(p, ix, s):
                 break
             last = c
         done = px is not None or end == s + 1 + m.HOLD
+        if px is None and end - s > m.DEAD and np.isnan(C[end - m.DEAD + 1:end + 1, k]).all():
+            px = last * 0.5                   # stopped trading: assume half is lost
         r = (last if px is None else px) * (1 - m.FEE) / (e * (1 + m.FEE)) - 1
         nifty = i[day] / i[s + 1] - 1 + 0.012 * (day - s - 1) / 252
         rows.append((k, "finished" if done else "open", r, r > nifty))
@@ -52,8 +56,7 @@ def summary(t, start):
 
 
 def cohorts(p):
-    first = int(p["ix"].searchsorted(pd.Timestamp(FIRST)))
-    return [first] + [int(s) for s in m.month_ends(p["ix"]) if s > first]
+    return [int(s) for s in m.month_ends(p["ix"]) if p["ix"][s] >= pd.Timestamp(FIRST)]
 
 
 def main():
@@ -63,18 +66,19 @@ def main():
         raise SystemExit("Stopped, record unchanged: too many prices are missing")
     p = m.prepare(o)
     old = json.loads(FILE.read_text()) if FILE.exists() else {"live": []}
-    if p["ix"][-1] < pd.Timestamp(old.get("prices", FIRST)):
+    if p["ix"][-1] < pd.Timestamp(old.get("prices", "2026-12-24")):
         raise SystemExit("Stopped, record unchanged: prices are older than last time")
     t = pd.concat([a.trades(p, ix, s) for s in m.month_ends(p["ix"]) if s + 1 + m.HOLD < len(p["ix"])])
     t = t[t.g == 0]
     y = pd.Series(p["ix"][t.s + 1].year, t.index)
     past = [dict(year=int(k), trades=len(q), won=round(q.won.mean(), 4), beat=round(q.beat.mean(), 4), avg=round(q.ret.mean(), 4)) for k, q in t.groupby(y.to_numpy())]
     live = [summary(follow(p, ix, s), str(p["ix"][s].date())) for s in cohorts(p)]
-    before = {x["start"]: x["trades"] for x in old["live"]}
+    first = {x["start"]: x["first"] for x in old["live"] if "first" in x}
     for x in live:
-        n = before.get(x["start"], x["trades"])
-        if abs(x["trades"] - n) > max(3, 0.05 * n):
-            raise SystemExit(f"Stopped, record unchanged: the group from {x['start']} changed from {n} to {x['trades']} trades")
+        x["first"] = first.get(x["start"], x["trades"])
+        x["unresolved"] = max(0, x["first"] - x["trades"])
+        if abs(x["trades"] - x["first"]) > 0.05 * x["first"] + 1:
+            raise SystemExit(f"Stopped, record unchanged: the group from {x['start']} went from {x['first']} to {x['trades']} trades")
     out = dict(prices=str(p["ix"][-1].date()), past=[x for x in past if x["trades"] >= 100], live=live)
     FILE.write_text(json.dumps(out, indent=1, allow_nan=False))
     print("RESULT " + json.dumps(out))

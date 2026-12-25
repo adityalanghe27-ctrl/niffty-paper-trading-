@@ -33,6 +33,7 @@ def measure(p, high, s):
     op = np.where(np.isnan(op), c, op)
     hi = np.where(np.isnan(hi), c, np.maximum(hi, c))
     never = m.HOLD + 1
+    dead = np.isnan(C[days][-m.DEAD:, j]).all(0)          # stopped trading: assume half is lost
     first = lambda hit: np.where(hit.any(0), hit.argmax(0), never)
     k = np.arange(len(j))
     out = []
@@ -45,6 +46,7 @@ def measure(p, high, s):
             px = c[-1].copy()
             px[stop] = np.minimum(op[np.minimum(ds[x], m.HOLD - 1), k], e * (1 - x / 100))[stop]
             px[tgt] = (e * (1 + y / 100))[tgt]            # no credit for opening above the target
+            px = np.where(dead & ~stop & ~tgt, px * 0.5, px)
             r = px * (1 - m.FEE) / (e * (1 + m.FEE)) - 1
             out.append(pd.DataFrame(dict(s=s, band=band, strong=g[j] == 0, x=x, y=y, res=np.where(tgt, 1, np.where(stop, -1, 0)), ret=r))[~broken])
     return pd.concat(out)
