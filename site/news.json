@@ -1,0 +1,17 @@
+{
+ "read": "2026-12-25",
+ "now": [
+  {"d": "2026-12-04", "t": "RBI raised its main interest rate to 6%", "e": "hurt", "why": "Loans cost more, so companies and buyers may spend less. Lenders, vehicles and property usually feel it first.", "sec": ["all"], "u": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116", "src": "Reserve Bank of India"},
+  {"d": "2026-12-09", "t": "The US central bank raised rates to between 4% and 4.25%", "e": "hurt", "why": "Higher US rates can pull foreign money out of Indian shares.", "sec": ["all"], "u": "https://research.titanfx.com/column/what-is-fomc", "src": "Titan FX"},
+  {"d": "2026-12-24", "t": "Oil is near $90 a barrel and the rupee is weak", "e": "hurt", "why": "India imports most of its oil, so costs rise. A weak rupee can help companies that sell abroad.", "sec": ["all"], "u": "https://www.businesstoday.in/markets/stocks/story/markets-next-week-budget-expectations-global-cues-and-fii-flows-among-key-triggers-for-d-street-575646-2026-12-24", "src": "Business Today"},
+  {"d": "2026-12-15", "t": "Generic medicines keep duty-free access to the US", "e": "help", "why": "This comes from the interim India-US trade deal and removes a big worry for drug makers that sell there.", "sec": ["Healthcare"], "u": "https://www.business-standard.com/industry/news/india-us-trade-deal-generic-drug-exports-tariff-free-access-medtech-126121500508_1.html", "src": "Business Standard"},
+  {"d": "2026-12-24", "t": "The Nifty 50 fell about 1% in one day", "e": "hurt", "why": "IT, consumer goods and vehicle shares led the fall, on worries about US interest rates.", "sec": ["all"], "u": "https://www.multibagg.ai/market-pulse/articles/indian-market-nifty-fall-december", "src": "Multibagg AI"}
+ ],
+ "next": [
+  {"when": "28 Dec", "t": "Market reopens after Christmas", "why": "Our first recorded trades start at this day's close.", "u": "https://hdfcsky.com/news/gift-nifty-points-to-flat-start-for-sensex-nifty-on-monday"},
+  {"when": "Jan to mid-Feb", "t": "Companies report October to December results", "why": "Often the biggest single risk for one stock. Check its results date before any trade.", "u": ""},
+  {"when": "26 to 27 Jan", "t": "US interest rate decision", "why": "Announced late on 27 January, India time 28 January.", "u": "https://www.yxinsights.com/p/fomc-january-2027"},
+  {"when": "1 Feb", "t": "Union Budget, expected but not confirmed", "why": "Share taxes could change. On 10 past Budget days the Nifty's typical move was 0.4%, no more than a normal day, but it jumped 4.7% in 2021.", "u": "https://mfanalyser.com/news/budget-2027-date-february-1-what-happens-and-when"},
+  {"when": "3 to 5 Feb", "t": "RBI interest rate decision", "why": "Announced on 5 February.", "u": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116"}
+ ]
+}
