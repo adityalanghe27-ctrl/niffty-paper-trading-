@@ -1,7 +1,5 @@
 name: Success rate
 on:
-  schedule:
-    - cron: "43 4 * * 6"   # Saturday 10:13 India time
   workflow_dispatch:
 permissions:
   contents: write

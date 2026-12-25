@@ -1,11 +1,10 @@
 # Stillwater
 
-Tests trading ideas for the Indian market with fake money before any real money. There is no broker connection and no code that can place a real order.
+Stock research for the Indian market. This public part shows market news and the newest headlines. The owner's stock research is private and is not in this repository. There is no broker connection and no code that can place an order.
 
-- `engine.py` updates four fake accounts from the daily Nifty 50 close.
-- `site/` is the website. `site/state.json` is the full record.
-- `.github/workflows/paper.yml` runs every weekday after the Indian market closes.
+- `site/` is the website. It is published when a file in it changes.
+- `research/headlines.py` collects publishers' own RSS headlines, about every 15 minutes, into the `news` branch.
+- `research/analysts.py` and `research/entry.py` research companies and measure how often past trades reached a target before an exit price.
+- `engine.py` and `research/success.py` are older tests with fake money. They no longer run on a schedule.
 
-To approve or reject a waiting paper trade: Actions, Paper trading, Run workflow, choose the decision. Only people with write access can do this.
-
-If the price data looks wrong, the run stops and the record stays unchanged. Costs, dividends, cash interest and tax are simplified assumptions listed at the top of `engine.py`. Not investment advice.
+Figures can be wrong. Not investment advice.

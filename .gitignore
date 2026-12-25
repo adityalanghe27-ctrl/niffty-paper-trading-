@@ -4,3 +4,5 @@ __pycache__/
 site/picks.json
 site/tradable.json
 site/sheet.json
+site/stocks.json
+site/updates.json

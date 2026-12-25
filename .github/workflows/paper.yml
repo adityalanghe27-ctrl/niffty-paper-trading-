@@ -1,7 +1,5 @@
 name: Paper trading
 on:
-  schedule:
-    - cron: "17 12 * * 1-5"   # 17:47 India time, Monday to Friday, after the market closes
   workflow_dispatch:
     inputs:
       decision:
