@@ -73,7 +73,7 @@ def month_ends(ix):
     return s.groupby([ix.year, ix.month]).last().to_numpy()[:-1]
 
 
-def run(p, start, end, pick="rule", stop=True, seed=0):
+def run(p, start, end, pick="rule", stop=True, seed=0, late=1):
     """Returns daily account value and the finished trades."""
     rng = np.random.default_rng(seed)
     first, last = p["ix"].searchsorted(pd.Timestamp(start)), p["ix"].searchsorted(pd.Timestamp(end), side="right") - 1
@@ -105,8 +105,8 @@ def run(p, start, end, pick="rule", stop=True, seed=0):
             h["last"] = C[d, j]
             if d - h["d"] >= HOLD:
                 leave(j, C[d, j], d, "time")
-        if d - 1 in signal_days and len(held) < PLACES and d < last:
-            s = d - 1
+        if d - late in signal_days and len(held) < PLACES and d < last:
+            s = d - late
             can = np.flatnonzero(p["good"][s] if pick == "rule" else p["ok"][s])
             can = [j for j in can if j not in held and not np.isnan(C[d, j])]
             order = sorted(can, key=lambda j: -p["score"][s, j]) if pick == "rule" else rng.permutation(can)
@@ -169,10 +169,42 @@ def report(p, ix):
               S.yearly.quantile([.05, .95]).round(4).tolist())
 
 
+def stress(p, ix, names):
+    """Attempts to break the result. None of these is used to choose a setting."""
+    global FEE
+    end = str(p["ix"][-1].date())
+    print("\nSTRESS, 2019 on")
+    v, t = run(p, SPLIT, end)
+    y = v.groupby(v.index.year).last()
+    n = ix[SPLIT:].groupby(ix[SPLIT:].index.year).last()
+    print("by year, rule:", (y / y.shift(1).fillna(1) - 1).round(3).to_dict())
+    print("by year, Nifty without dividends:", (n / n.shift(1).fillna(ix[SPLIT:].iloc[0]) - 1).round(3).to_dict())
+    g = t.gain.sort_values(ascending=False)
+    print("share of all trading gain from best 5, 10, 20 trades:", [round(g.iloc[:k].sum() / g.sum(), 2) for k in (5, 10, 20)])
+    b = t.loc[g.index[:12]]
+    print("largest winners:", [(names[j], str(p["ix"][a].date()), round(x, 2)) for a, j, x in zip(b.buy, b.stock, b.ret)])
+    base = FEE
+    for fee in (0.006, 0.01):
+        FEE = fee
+        a, u = run(p, SPLIT, end)
+        u.attrs["first"] = p["ix"].searchsorted(pd.Timestamp(SPLIT))
+        print("cost each side", fee, {k: round(x, 3) for k, x in stats(a).items()}, "after tax", round(after_tax(a, u), 3))
+    FEE = base
+    print("bought later after month-end (days late, yearly, worst):",
+          [(k, *[round(float(x), 3) for x in stats(run(p, SPLIT, end, late=k)[0]).values()]) for k in (2, 3, 5, 8, 10, 15)])
+    print("same for 2012-2018:",
+          [(k, *[round(float(x), 3) for x in stats(run(p, "2012-01-02", "2018-12-31", late=k)[0]).values()]) for k in (1, 2, 3, 5, 8, 10, 15)])
+    bl = [t.ret.iloc[i:i + 10].to_numpy() for i in range(0, len(t), 10)]
+    pick = np.random.default_rng(0).integers(0, len(bl), (4000, len(bl)))
+    print("average trade, 90% range:", np.quantile([np.concatenate([bl[k] for k in q]).mean() for q in pick], [.05, .95]).round(4).tolist())
+
+
 if __name__ == "__main__":
     names = symbols()
     print("listed shares", len(names))
     o, ix = download(names)
     if o["Close"].shape[1] < 0.8 * len(names):
         sys.exit(f"Stopped: prices for only {o['Close'].shape[1]} of {len(names)} shares")
-    report(prepare(o), ix)
+    q = prepare(o)
+    report(q, ix)
+    stress(q, ix, list(o["Close"].columns))
