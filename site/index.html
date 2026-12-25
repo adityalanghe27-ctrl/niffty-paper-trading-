@@ -1,119 +1,107 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kasauti trading tests</title>
-<meta name="claude:search" content="Kasauti is a website that tests stock trading ideas with fake money before any real money. It shows an illustrated touchstone with gold streaks for each idea's past return, live practice accounts, a trade waiting for approval, past test verdicts, a chart and a trade log. Turmeric yellow, dark stone and vermilion.">
-<meta name="description" content="Trading ideas for the Indian market, tested on past prices and then with fake money.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23272320'/%3E%3Cpath d='M7 21 25 9' stroke='%23f5b51b' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@700&family=Anek+Latin:wght@400;500;600;700&display=swap">
+<title>Tarazu trade research</title>
+<meta name="claude:search" content="Tarazu is a stock research and paper trading site for the Indian market. A research analyst filters listed shares and shows dated company facts, a trade odds analyst shows how often similar past trades made money, and practice accounts run with fake money. Deep wine, white and fine brass lines, with an illustrated balance scale.">
+<meta name="description" content="Research and measured trade odds for the Indian market, tested with fake money.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a0f22'/%3E%3Cpath d='M16 6v20M10 26h12M6 11l20-2M3 19q3 4 6 0L6 11zM23 17q3 4 6 0l-3-8z' stroke='%23dcbb7e' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1816);--ink:light-dark(#211d1a,#f7f1e8);--soft:light-dark(#625a53,#b9aea2);--line:light-dark(#e2dbd2,#403933);--tint:light-dark(#fff4d6,#2a2420);--gold:#f5b51b;--stone:#272320;--red:light-dark(#bd2f1c,#ff8a70)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#190a11);--ink:light-dark(#26121b,#f6ecef);--soft:light-dark(#6d5861,#bfa7b0);--line:light-dark(#e6dbe0,#43242f);--tint:light-dark(#f8f2f5,#251019);--wine:#3a0f22;--brass:#dcbb7e;--acc:light-dark(#8c5a14,#dcbb7e);--loss:light-dark(#a8324f,#f08ba2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.in{max-width:1200px;margin:auto}h1,h2,h3,p,ol{margin:0}
-h1,h2{font-weight:700;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}h1{font-size:clamp(38px,5.6vw,52px)}h2{font-size:clamp(33px,4.2vw,44px)}h3{font-size:20px;font-weight:600;line-height:1.25}
-p{max-width:62ch}.soft{color:var(--soft)}.small{font-size:15px}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,7vw,100px) max(5vw,18px)}.in{max-width:1180px;margin:auto}h1,h2,h3,p,dl,dd{margin:0}h1,h2,.fig{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(32px,3.8vw,42px)}h3{font-size:18px;font-weight:600}p{max-width:62ch}.soft{color:var(--soft)}.small{font-size:15px}.lead{margin-top:16px}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}:is(a,button,input,select):focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 
 <style>
-.top{background:var(--gold);color:#211d1a}nav{display:flex;flex-wrap:wrap;gap:0 clamp(14px,2.4vw,28px);padding:10px max(5vw,16px);font-weight:500}
-nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}nav a:hover{text-decoration:underline}.brand{margin-right:auto;gap:10px;font-size:22px;font-weight:700}.brand span{font-family:"Anek Devanagari",sans-serif}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(20px,3vw,40px)}
-.hero .in2 p{margin-top:18px;font-size:19px}.slab{display:block;width:100%;height:auto;filter:none}.slab text{font-family:"Anek Latin",system-ui,sans-serif}
-.key{margin-top:10px;font-size:15px}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.brand{flex-basis:100%}}
+.top{background:var(--wine);color:#f8eef1}nav{display:flex;flex-wrap:wrap;gap:0 clamp(16px,2.6vw,34px);padding:14px max(5vw,18px);border-bottom:1px solid #6b3a4d}nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}nav a:hover{text-decoration:underline}
+.brand{margin-right:auto;font:26px Marcellus,Georgia,serif;gap:12px}.brand span{font:22px "Tiro Devanagari Hindi",serif;color:var(--brass)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(32px,4.5vw,64px)}.hero p{color:#e3ccd4;margin-top:20px;font-size:18px}.hero svg{width:100%;height:auto;display:block}.top a:focus-visible{outline-color:#fff}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.brand{flex-basis:100%}}
 </style>
-<div class="top" id="top">
-<nav aria-label="Main"><a class="brand" href="#top"><span lang="hi">कसौटी</span> Kasauti</a><a href="#accounts">Accounts</a><a href="#approval">Approval</a><a href="#tests">Tests</a><a href="#log">Log</a></nav>
-<header class="band hero" style="max-width:1320px;margin:auto">
-<div class="in2"><h1>No idea gets real money until it passes the stone</h1>
-<p>A kasauti is the stone a goldsmith uses to check if gold is real. Here it checks trading ideas for the Indian market: first on past prices, then with fake money.</p></div>
-<div><svg class="slab" viewBox="0 0 640 440" role="img" aria-label="Yearly return after tax, 2019 to 2026. Whole-market rule 12.1 percent, holding the Nifty 50 11.0 percent, 100 or 50 percent rule 9.4 percent, 100 percent or cash rule 8.0 percent.">
-<defs><linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3b3530"/><stop offset="1" stop-color="#1f1b19"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffe08a"/><stop offset=".6" stop-color="#f5b51b"/><stop offset="1" stop-color="#c98a0a"/></linearGradient></defs>
-<path d="M54 60 600 34l34 330-32 60-560 6-30-58z" fill="#c98f0d"/>
-<path d="M36 46 78 22l514-10 32 36 8 324-34 40-540 8-40-36z" fill="url(#st)"/><path d="M36 46 78 22l514-10 32 36-540 14z" fill="#4c4540"/><path d="M84 62 78 412l-20 8-40-36L36 46z" fill="#2d2825"/>
-<g id="streaks"></g></svg>
-<p class="key">Longer streak, higher yearly return after tax, 2019 to 2026. These are past tests, not promises.</p></div>
+<div class="top" id="top"><nav aria-label="Main"><a class="brand" href="#top"><span lang="hi">तराज़ू</span>Tarazu</a><a href="#research">Research</a><a href="#odds">Odds</a><a href="#practice">Practice</a><a href="#tested">Tested</a></nav>
+<header class="band hero in" style="padding-inline:max(2vw,18px)"><div><h1>Every trade is weighed before money is risked</h1><p>One analyst checks the company. Another measures how often similar trades worked. Then we practise with fake money.</p></div>
+<svg viewBox="0 0 600 430" role="img" aria-label="A balance scale. Of strong rising stocks bought since 2019, 44 of 100 trades made money, gaining 16.8 percent on average, and 56 lost, losing 10.0 percent on average.">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6deb0"/><stop offset="1" stop-color="#b98f47"/></linearGradient></defs>
+<g fill="none" stroke="url(#b)" stroke-linecap="round"><path d="M300 58V372" stroke-width="5" stroke="#dcbb7e"/><path d="M118 104Q300 52 482 80" stroke-width="5"/><path d="M118 104 52 262M118 104l66 158M482 80l-66 158M482 80l66 158" stroke-width="1.6"/><path d="M300 372q-60 4-84 30h168q-24-26-84-30z" fill="url(#b)" stroke="none"/></g>
+<path d="M40 262h156q-14 44-78 44t-78-44z" fill="url(#b)"/><path d="M404 238h156q-14 44-78 44t-78-44z" fill="#8f3350"/><path d="M404 238h156l-3 7H407z" fill="#c9738d"/><path d="M40 262h156l-3 7H43z" fill="#fff0cf"/><circle cx="300" cy="52" r="11" fill="url(#b)"/>
+<g text-anchor="middle" font-family="Figtree,system-ui,sans-serif" fill="#f8eef1" font-size="19"><text x="118" y="246" font-family="Marcellus,serif" font-size="46" fill="#f3d79f">44</text><text x="482" y="222" font-family="Marcellus,serif" font-size="46">56</text><text x="118" y="336">made money</text><text x="118" y="361" fill="#f3d79f">+16.8% average</text><text x="482" y="312">lost money</text><text x="482" y="337" fill="#eeb0c1">-10.0% average</text></g></svg>
 </header></div>
 
 <main>
 <style>
-.head{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:end}.lanes{margin-top:32px}
-.lane{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr) 132px;gap:10px 28px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
-.track{height:34px;background:var(--tint);position:relative}.track i{position:absolute;inset:0 auto 0 0;background:var(--c)}.track::after{content:"";position:absolute;left:50%;top:-7px;bottom:-7px;width:2px;background:var(--ink)}
-.num{text-align:right;font-variant-numeric:tabular-nums}.num b{display:block;font-size:23px;line-height:1.2}
-@media(max-width:760px){.lane{grid-template-columns:minmax(0,1fr) auto}.track{grid-column:1/-1;grid-row:2}}
+.fun{display:grid;gap:10px;margin:32px 0 52px}.fun div{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr) 64px;gap:20px;align-items:center}.fun i{display:block;height:10px;background:var(--brass)}.fun div:last-child i{background:var(--loss)}.fun b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.bar2{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}.bar2 label{display:grid;gap:4px;font-size:15px;color:var(--soft);flex:1 1 200px;max-width:320px}input,select{font:16px Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);min-height:46px;padding:0 12px;width:100%}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1px solid var(--line)}.list{max-height:760px;overflow-y:auto;border-right:1px solid var(--line)}
+.list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 18px;cursor:pointer}.list button:hover{background:var(--tint)}.list [aria-pressed=true]{background:var(--wine);color:#fff}.list [aria-pressed=true] .soft{color:#e3ccd4}.list b{font-weight:600}
+.card{padding:clamp(20px,3vw,36px)}.card .fig{font-size:30px}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:22px}.facts div{padding:10px 0;border-top:1px solid var(--line)}.facts dt{font-size:15px;color:var(--soft)}.facts dd{font-weight:600}.facts small{font-weight:400;color:var(--soft);font-size:14px;display:block}.plan{margin-top:24px;padding:20px;background:var(--tint)}.plan p+p{margin-top:8px}
+@media(max-width:800px){.desk{grid-template-columns:minmax(0,1fr)}.list{max-height:320px;border-right:0;border-bottom:1px solid var(--line)}.fun div{grid-template-columns:minmax(0,1fr) 60px}.fun i{grid-row:2;grid-column:1/-1}}@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="accounts"><div class="in">
-<div class="head"><h2>Four accounts running with fake money</h2><p class="soft" id="when">Loading the record…</p></div>
-<div class="lanes" id="lanes"></div><p class="soft small">Each started with ₹1,00,000, marked by the upright line. Updated on weekdays after the market closes.</p>
-</div></section>
+<section class="band" id="research"><div class="in"><h2>Research analyst</h2><p class="lead" id="rl">Loading the research…</p><div class="fun" id="fun"></div><div id="desk"></div></div></section>
 
 <style>
-.ap{background:var(--stone);color:#f7f1e8}.ap .soft{color:#c3b8ab}.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(28px,6vw,88px)}
-.two p+p{margin-top:12px}.two h2{margin-bottom:18px}.big{font-size:clamp(52px,8vw,84px);font-weight:700;line-height:1;color:var(--gold);letter-spacing:-.03em;margin-bottom:14px}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;margin-top:22px;background:var(--gold);color:#211d1a;font-weight:600;text-decoration:none}.btn:hover{background:#ffc93f}.btn+p{margin-top:12px}.ap a:focus-visible{outline-color:#fff}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.od{background:var(--tint)}.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(28px,6vw,88px);margin-top:36px;align-items:start}.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:6px;max-width:440px}.dots i{aspect-ratio:1;border-radius:50%;background:var(--line)}.dots i.y{background:var(--acc)}
+.gr{padding:13px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) repeat(3,74px);gap:4px 14px;align-items:baseline}.gr span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.gr.h{font-size:15px;color:var(--soft);border:0}.gr.on{font-weight:600}
+@media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)}.gr{grid-template-columns:minmax(0,1fr) repeat(3,56px);gap:4px 8px;font-size:16px}}
 </style>
-<section class="band ap" id="approval"><div class="in two">
-<div><h2>Market signal</h2><p class="big" id="gap"></p><p id="sig"></p><p class="soft small">Checked once a month, at the last close.</p></div>
-<div><h2 id="pt">Trade approval</h2><div id="prop"></div></div></div></section>
+<section class="band od" id="odds"><div class="in"><h2>Trade odds analyst</h2><p class="lead" id="ol"></p><div class="split"><div><div class="dots" id="dots" role="img" aria-label="Each dot is one trade in 100. Filled dots made money."></div><p class="soft small" style="margin-top:16px" id="dl"></p></div><div id="groups"></div></div></div></section>
 
 <style>
-.ideas{margin-top:32px}.idea{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr) 104px;gap:8px 28px;padding:22px 0;border-top:1px solid var(--line);align-items:start}
-.idea p{font-size:16px}.idea b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}.v{justify-self:end;font-weight:600;padding:4px 12px;font-size:15px}.no{background:light-dark(#fbe3de,#4a231b);color:var(--red)}.try{background:var(--gold);color:#211d1a}.base{background:var(--tint)}
-#past{display:block;width:100%;height:clamp(260px,34vw,400px);margin-top:24px}#past text{font:500 15px "Anek Latin",system-ui,sans-serif;fill:var(--soft)}.gap{margin-top:clamp(40px,5vw,64px)}
-@media(max-width:760px){.idea{grid-template-columns:repeat(2,minmax(0,1fr))}.idea>div:first-child{grid-column:1/-1}.v{justify-self:start}}
+.lane{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 126px;gap:8px 28px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}.track{height:12px;background:var(--tint);position:relative}.track i{position:absolute;inset:0 auto 0 0;background:var(--brass)}.track::after{content:"";position:absolute;left:50%;top:-8px;bottom:-8px;width:1px;background:var(--ink)}.num{text-align:right;font-variant-numeric:tabular-nums}.num b{display:block;font-weight:600;font-size:20px;line-height:1.3}
+@media(max-width:800px){.lane{grid-template-columns:minmax(0,1fr) auto}.track{grid-row:2;grid-column:1/-1;margin:8px 0}}
+.ap{margin-top:44px;background:var(--wine);color:#f8eef1;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px clamp(24px,5vw,72px)}.ap .fig{font-size:clamp(28px,3vw,34px)}.ap .n{font-size:64px;color:var(--brass);line-height:1}.ap .soft{color:#e3ccd4}.ap p+p{margin-top:10px}.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;margin-top:20px;background:var(--brass);color:#2a0b18;font-weight:600;text-decoration:none}.btn:hover{background:#ecd09a}.btn+p{margin-top:12px}.ap a:focus-visible{outline-color:#fff}
+@media(max-width:800px){.ap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="tests"><div class="in"><h2>One idea out of five has earned a trial</h2>
-<p style="margin-top:14px">To pass, an idea must match the Nifty 50 after costs and tax, and never fall more than 25%.</p>
-<div class="ideas" id="ideas"></div>
-<p class="soft small">Yearly returns after tax, 2019 to 2026. The whole-market test covers 2,459 listed shares but leaves out delisted companies, which flatters it.</p>
-<div class="gap"><h3>How ₹1 lakh moved in the Nifty rule tests</h3><svg id="past" role="img" aria-label="From 2019 to 2026, holding the Nifty 50 ended highest, then the 100 or 50 percent rule, then the 100 percent or cash rule."></svg>
-<p class="soft small">After assumed costs and tax on trades made, but before tax on a final sale.</p></div></div></section>
+<section class="band" id="practice"><div class="in"><h2>Practice accounts</h2><p class="lead" id="when">Loading the record…</p><div id="lanes" style="margin-top:28px"></div>
+<div class="ap"><div><p class="fig n" id="gap"></p><p class="small soft" id="sig"></p></div><div id="prop"></div></div><div id="trades" style="margin-top:36px"></div></div></section>
 
 <style>
-.how{background:var(--tint)}.steps{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,44px)}.steps li{border-top:5px solid var(--gold);padding-top:16px}.steps li.here{border-color:var(--red)}.steps p{margin-top:6px;font-size:16px}
-@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.idea{display:grid;grid-template-columns:minmax(0,1fr) 110px 110px 110px;gap:4px 20px;padding:20px 0;border-top:1px solid var(--line);align-items:baseline}.idea>span{text-align:right;font-variant-numeric:tabular-nums}.idea .fail{color:var(--loss);font-weight:600}.idea .next{color:var(--acc);font-weight:600}.idea.h{border:0;font-size:15px;color:var(--soft);padding:0 0 8px}
+@media(max-width:700px){.idea{grid-template-columns:repeat(3,minmax(0,1fr))}.idea>div{grid-column:1/-1}.idea>span{text-align:left}}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--soft);font-size:15px}td:last-child,th:last-child{text-align:right;padding-right:0}
 </style>
-<section class="band how"><div class="in"><h2>The road to real money is long on purpose</h2><ol class="steps">
-<li><h3>Research</h3><p>Collect the facts, each with a source and a date.</p></li><li><h3>Past test</h3><p>Try the idea on old prices, with costs and tax.</p></li>
-<li class="here"><h3>Fake money</h3><p>Try it on new prices that nobody has seen. We are here.</p></li><li><h3>Real money</h3><p>Considered only if the idea keeps passing.</p></li></ol></div></section>
-
-<style>
-table{width:100%;border-collapse:collapse;margin-top:24px}th,td{text-align:left;padding:13px 16px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:16px;color:var(--soft);font-weight:500}td:last-child,th:last-child{text-align:right;padding-right:0}
-@media(max-width:600px){table{font-size:15px}th,td{padding-right:10px}}
-</style>
-<section class="band" id="log"><div class="in"><h2>Trade log</h2><div id="trades"></div></div></section>
+<section class="band od" id="tested"><div class="in"><h2>Five ideas tested, four failed</h2><p class="lead">To pass, an idea must match the Nifty 50 after costs and tax, and never fall more than 25%.</p><div id="ideas" style="margin-top:32px"></div><p class="soft small" style="margin-top:14px">Yearly return after tax and worst fall, 2019 to 2026. Delisted companies are missing, which flatters stock ideas.</p></div></section>
 </main>
-<style>footer{background:var(--stone);color:#d8cec1;font-size:15px}footer p{max-width:90ch}footer p+p{margin-top:10px}</style>
-<footer class="band" style="padding-block:36px"><div class="in"><p>Everything here uses fake money. Nothing is a real trade, a recommendation or investment advice.</p><p>Assumes 0.2% cost per Nifty trade, 0.3% per stock trade, 1.2% yearly dividends on the Nifty, 5% interest on cash and simplified tax. Account values are before tax on units still held. Prices come from Yahoo Finance.</p></div></footer>
+<style>footer{background:var(--wine);color:#e3ccd4;font-size:15px}footer p{max-width:96ch}footer p+p{margin-top:10px}</style>
+<footer class="band" style="padding-block:40px"><div class="in"><p>For learning, with fake money. Nothing here is a recommendation, a prediction or investment advice.</p><p>Company figures and prices come from Yahoo Finance and can be wrong. Check a company's own filings before relying on them. Tests assume 0.3% cost a side on stocks, 0.2% on the Nifty, and simplified tax.</p></div></footer>
 
 <script>{
-const $=i=>document.getElementById(i),el=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n};
-const S=[['Whole-market rule',12.1],['Hold the Nifty 50',11],['100% or 50% rule',9.4],['100% or cash rule',8]];
-$('streaks').innerHTML=S.map(([n,v],i)=>{const y=134+i*84,x=112,w=v/12.1*392;return `<text x="${x}" y="${y-22}" fill="#f7f1e8" font-size="21" font-weight="500">${n}</text><path d="M${x} ${y-9}q${w*.3} -7 ${w*.62} -2t${w*.38} 3l5 5-7 4 4 5-10 4q${-w*.3} 6 ${-w*.55} 2t${-w*.42} 0l-5 -8 4 -5z" fill="url(#gd)"/><path d="M${x+14} ${y-1}h${w*.8}" stroke="#fff3c4" stroke-width="1.5" opacity=".6"/><text x="${x+w+18}" y="${y+10}" fill="#ffd96b" font-size="28" font-weight="700">${v.toFixed(1)}%</text>`}).join('');
-[['Whole-market rule','Up to 5 rising stocks, each sold within 2 months. From 2012 to 2018 it did far worse than the Nifty.','12.1%','-13%','Trial next','try'],['100% or 50% rule','Holds the Nifty 50, or half when the market is weak.','9.4%','-24%','Failed','no'],['100% or cash rule','Holds the Nifty 50, or cash when the market is weak.','8.0%','-18%','Failed','no'],['Ten strongest Nifty stocks','Swaps stocks every month. Its high past return came mostly from testing companies that had already succeeded.','Inflated','-43%','Failed','no'],['Gold chart setups','A scanner for gold futures. Only 5 trades in 2026, with a small overall loss.','Loss','Too few','Failed','no'],['Hold the Nifty 50','Not an idea, but the mark every idea has to match.','11.0%','-38%','The mark','base']]
-.forEach(([n,d,a,b,v,c])=>{const L=el('div',null,'idea'),x=el('div'),y=el('div'),z=el('div');x.append(el('h3',n),el('p',d,'soft'));y.append(el('b',a),el('span',/%/.test(a)?'a year':'result','soft small'));z.append(el('b',b),el('span',b=='Too few'?'trades to judge':'worst fall','soft small'));L.append(x,y,z,el('span',v,'v '+c));$('ideas').append(L)});
-const day=s=>new Date(s+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),rs=v=>'₹'+Math.round(v).toLocaleString('en-IN'),pc=v=>(v>0?'+':'')+(v*100).toFixed(1)+'%';
-const A={hold:['Hold the Nifty 50','Buys once and keeps it','#8a7f74'],half:['100% or 50% rule','Drops to half when the market is weak','#f5b51b'],cash:['100% or cash rule','Leaves the market when it is weak','#d9583f'],mine:['Your account','Follows the 50% rule, only when you approve','#2f7f86']};
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n},add=(p,...k)=>(p.append(...k),p);
+const day=s=>new Date(s+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),rs=v=>'₹'+Math.round(v).toLocaleString('en-IN'),pc=(v,d=1)=>(v>0?'+':'')+(v*100).toFixed(d)+'%',of100=v=>Math.round(v*100);
 const get=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
-get('past.json').then(p=>{const svg=$('past'),K=[['hold','Hold','var(--ink)'],['half','100% or 50%','#d99700'],['cash','100% or cash','#d9583f']];
- const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,r=W<600?86:190,t=16,b=30,n=p.dates.length,lo=80000,hi=Math.max(...p.hold)*1.04,x=i=>4+i/(n-1)*(W-4-r),y=v=>t+(hi-v)/(hi-lo)*(H-t-b);let o='';
-  for(const v of[1e5,15e4,2e5,25e4])if(v<hi)o+=`<line x1="4" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="4" y="${y(v)+(v==1e5?20:-7)}">₹${v/1e5} lakh</text>`;
-  p.dates.forEach((d,i)=>{const Y=+d.slice(0,4);if(d.slice(5,7)=='01'&&Y>2019&&(W>600||Y%2==0))o+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${Y}</text>`});
-  for(const[k,m,c]of K){const Y=y(p[k][n-1]);o+=`<polyline fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" points="${p[k].map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}"/><circle cx="${x(n-1)}" cy="${Y}" r="5" fill="${c}"/><text x="${x(n-1)+12}" y="${Y+5}" style="fill:var(--ink)">${W<600?'':m+' '}₹${(p[k][n-1]/1e5).toFixed(2)} L</text>`}svg.innerHTML=o};
- const ro=new ResizeObserver(draw);ro.observe(svg)}).catch(()=>$('past').remove());
-get('state.json').then(s=>{const h=s.history,z=h[h.length-1];$('when').textContent=`Started ${day(s.start)}. Prices to ${day(s.last_date)}.`;
- const span=Math.max(.05,...h.flatMap(q=>Object.keys(A).map(k=>Math.abs(q[k]/1e5-1))))*1.1;
- for(const[k,[n,d,c]]of Object.entries(A)){const r=z[k]/1e5-1,L=el('div',null,'lane'),a=el('div'),t=el('div',null,'track'),i=el('i'),m=el('div',null,'num');a.append(el('h3',n),el('p',d,'soft small'));i.style.width=50+r/span*50+'%';L.style.setProperty('--c',c);t.append(i);m.append(el('b',rs(z[k])),el('span',pc(r),'soft small'));L.append(a,t,m);$('lanes').append(L)}
- const g=s.signal;$('gap').textContent=pc(g.gap);$('sig').textContent=`On ${day(g.date)} the Nifty 50 closed ${g.above?'above':'below'} its 200-day average. The Nifty rules say ${g.above?'be fully invested':'hold less'}.`;
+const G={'above, strong':'Rising, strong past year','above, middle':'Rising, middling year','above, weak':'Rising, weak year','below, strong':'Falling, strong past year','below, middle':'Falling, middling year','below, weak':'Falling, weak year'};
+const N={'Price to earnings, last 4 quarters':'Price to yearly profit (P/E)','Price against 200-day average':'Against 200-day average','Largest fall from a peak':'Worst fall, up to 10 years','Volatility, 1 year':'Price swing in a year'};
+const show=(k,a)=>{const[v,u]=a;if(u=='x')return v.toFixed(k[0]=='P'?1:2)+(k[0]=='P'?' times':'x');if(u=='%')return(/growth|change|against|fall/.test(k)&&v>0?'+':'')+v.toFixed(1)+'%';return(u=='INR'?'₹':'')+(v/1e7).toLocaleString('en-IN',{maximumFractionDigits:0})+' crore'+(u=='INR'?'':' (currency not confirmed)')};
+get('odds.json').then(async o=>{
+ const g=o.odds[0],F=$('fun');
+ for(const[n,c]of o.steps){const d=el('div'),i=el('i');i.style.width=c/o.steps[0][1]*100+'%';F.append(add(d,el('span',n),i,el('b',c.toLocaleString('en-IN'))))}
+ for(let i=0;i<100;i++)$('dots').append(el('i',null,i<of100(g.won)?'y':''));
+ $('ol').textContent=`No stock here has better than even odds. Strong rising stocks made money in ${of100(g.won)} of 100 past trades. They still gained on average, because the winners were bigger than the losers.`;
+ $('dl').textContent=`${of100(g.won)} of 100 made money and ${of100(g.beat)} beat the Nifty 50. ${of100(g.stop)} hit their exit price. The average trade gained ${pc(g.avg)} after costs. Based on ${g.n.toLocaleString('en-IN')} trades since 2019.`;
+ const Q=$('groups'),row=(c,...x)=>Q.append(add(el('div',null,'gr '+c),...x.map(t=>el('span',t))));row('h','Out of 100 past trades','Made money','Beat Nifty','Average');
+ o.odds.forEach((x,i)=>row(i?'':'on',G[x.name],of100(x.won),of100(x.beat),pc(x.avg)));Q.append(el('p','Each trade lasts 2 months at most and has an exit price. The gaps between groups are small and mostly could be luck, so nothing here earns a bigger bet yet.','soft small'));Q.lastChild.style.marginTop='14px';
+ const last=o.steps[o.steps.length-1][1];let P;try{P=await get('picks.json')}catch(e){$('rl').textContent=`${last} of ${o.steps[1][1]} tradable stocks passed every check. Prices to ${day(o.prices)}.`;$('desk').append(el('p','Stock names are kept private, because a public list could be mistaken for investment advice.','soft'));return}
+ $('rl').textContent=`${P.length} stocks passed every check. Choose one to see its facts and its odds. Prices to ${day(o.prices)}.`;
+ const D=$('desk'),b=el('div',null,'bar2'),l1=el('label','Search'),s=el('input'),l2=el('label','Sector'),z=el('select');s.id='q';s.type='search';z.id='sector';z.append(new Option('All sectors',''));[...new Set(P.map(x=>x.sec))].sort().forEach(x=>z.append(new Option(x=='Not found'?'Sector not found':x,x)));l1.append(s);l2.append(z);b.append(l1,l2);
+ const K=el('div',null,'desk'),L=el('div',null,'list'),C=el('div',null,'card');C.setAttribute('aria-live','polite');K.append(L,C);D.append(b,K,el('p','Listed by strength of the past year against price swings. That order is not a ranking of what to buy.','soft small'));D.lastChild.style.marginTop='14px';let cur=P[0];
+ const card=x=>{C.replaceChildren(el('p',x.n,'fig'),el('p',`${x.s}, ${x.sec=='Not found'?'sector not found':x.sec}. Last close ₹${x.px.toLocaleString('en-IN',{maximumFractionDigits:2})}.`,'soft'));
+  C.append(Object.assign(el('p','For: '+(x.good.join('. ')||'nothing flagged')+'.'),{style:'margin-top:16px'}),el('p','Against: '+(x.bad.join('. ')||'nothing flagged by our limits')+'.'));
+  const f=el('dl',null,'facts');for(const[k,a]of Object.entries(x.f)){const d=el('div'),v=el('dd',Array.isArray(a)?show(k,a):'Not found');v.append(el('small',Array.isArray(a)?day(a[2]):a));f.append(add(d,el('dt',N[k]||k),v))}
+  const amt=Math.min(1000/x.stop,20000),p=el('div',null,'plan');add(p,el('h3',`Odds: ${of100(g.won)} of 100 made money`),el('p',`This is the record of all strong rising stocks, not a forecast for ${x.n}. We have not yet tested whether the business checks improve it. ${of100(g.beat)} of 100 beat the Nifty 50.`),el('p',`Practice plan for a fake ₹1,00,000: put in about ${rs(amt)}. Sell if it falls ${(x.stop*100).toFixed(1)}%, or after 2 months. Hitting that exit would lose about ${rs(amt*x.stop)}, or more if the price drops suddenly.`));C.append(f,p)};
+ const draw=()=>{const t=s.value.trim().toLowerCase(),R=P.filter(x=>(!z.value||x.sec==z.value)&&(!t||(x.n+' '+x.s).toLowerCase().includes(t)));L.replaceChildren(...R.map(x=>{const B=el('button');B.type='button';B.setAttribute('aria-pressed',x==cur);const y=x.f['Net profit growth'];add(B,el('b',x.n),el('span',Array.isArray(y)?pc(y[0]/100,0):''),el('span',x.sec=='Not found'?'Sector not found':x.sec,'soft small'),el('span','profit growth','soft small'));B.onclick=()=>{cur=x;const top=L.scrollTop;draw();L.scrollTop=top;card(x);if(innerWidth<800)C.scrollIntoView({block:'start'})};return B}));if(!R.length)L.append(Object.assign(el('p','No stock matches.','soft'),{style:'padding:18px'}))};
+ s.oninput=z.onchange=draw;draw();card(cur);
+}).catch(()=>{$('rl').textContent='The research could not be loaded. Try again later.'});
+const I=[['Whole-market stocks','Up to 5 strong rising stocks, each sold within 2 months. From 2012 to 2018 it did far worse than the Nifty.','12.1%','-13%','Trial next','next'],['Nifty 50, or half when weak','Drops to 50% when the market is below its 200-day average.','9.4%','-24%','Failed','fail'],['Nifty 50, or cash when weak','Leaves the market when it is below its 200-day average.','8.0%','-18%','Failed','fail'],['Ten strongest Nifty stocks','Its past return was inflated by testing companies that had already succeeded.','Unreliable','-43%','Failed','fail'],['Gold chart setups','Five trades in 2026, with a small overall loss.','Loss','Too few','Failed','fail'],['Hold the Nifty 50','The mark every idea has to match.','11.0%','-38%','The mark','']];
+$('ideas').append(add(el('div',null,'idea h'),el('div','Idea'),el('span','Return'),el('span','Worst fall'),el('span','Result')),...I.map(([n,d,a,w,v,c])=>add(el('div',null,'idea'),add(el('div'),el('h3',n),el('p',d,'soft small')),el('span',a),el('span',w),el('span',v,c))));
+const A={hold:['Hold the Nifty 50','Buys once and keeps it'],half:['Nifty 50, or half when weak','Drops to 50% in a weak market'],cash:['Nifty 50, or cash when weak','Leaves a weak market'],mine:['Your account','Trades only when you approve']};
+get('state.json').then(s=>{const h=s.history,q=h[h.length-1];$('when').textContent=`Four accounts started with a fake ₹1,00,000 on ${day(s.start)}. Prices to ${day(s.last_date)}.`;const span=Math.max(.05,...h.flatMap(r=>Object.keys(A).map(k=>Math.abs(r[k]/1e5-1))))*1.1;
+ for(const[k,[n,d]]of Object.entries(A)){const r=q[k]/1e5-1,t=el('div',null,'track'),i=el('i');i.style.width=50+r/span*50+'%';t.append(i);$('lanes').append(add(el('div',null,'lane'),add(el('div'),el('h3',n),el('p',d,'soft small')),t,add(el('div',null,'num'),el('b',rs(q[k])),el('span',pc(r),'soft small'))))}
+ const g=s.signal;$('gap').textContent=pc(g.gap);$('sig').textContent=`The Nifty 50 against its 200-day average on ${day(g.date)}. ${g.above?'Above means the Nifty rules stay fully invested.':'Below means the Nifty rules hold less.'}`;
  const P=$('prop'),w=s.proposals.filter(p=>p.status=='waiting').pop(),ok=s.proposals.filter(p=>p.status=='approved').pop();
- if(w){$('pt').textContent='One trade needs your decision';P.append(el('p',`Move your account to ${w.target*100}% in the Nifty 50.`),el('p',`Proposed ${day(w.made)}. If you approve, it fills at the close of the next trading day after that. Until then, your account stays as it is.`,'soft'));
-  if(/^[\w.-]+\/[\w.-]+$/.test(s.repo)){const b=el('a','Approve or reject on GitHub','btn');b.href=`https://github.com/${s.repo}/actions/workflows/paper.yml`;P.append(b,el('p','Choose Run workflow, then approve or reject. Only the owner can do this.','soft small'))}}
- else P.append(el('p',ok?`Approved: a move to ${ok.target*100}%. It fills at the next trading day's close.`:'Nothing is waiting for a decision.'));
- const T=$('trades');if(!s.trades.length)T.append(Object.assign(el('p',"No trades yet. The first three fill at the next trading day's close.",'soft'),{style:'margin-top:16px'}));
- else{const t=el('table'),r=t.insertRow();['Date','Account','Now invested','Amount'].forEach(x=>r.append(el('th',x)));s.trades.slice(-30).reverse().forEach(q=>{const r=t.insertRow();[day(q.d),A[q.account][0],q.target*100+'%',rs(q.amount)].forEach(x=>r.append(el('td',x)))});T.append(t)}
+ if(w){add(P,el('p','One trade needs your decision','fig'),el('p',`Move your account to ${w.target*100}% in the Nifty 50. If you approve, it fills at the close of the next trading day after that.`,'soft'));if(/^[\w.-]+\/[\w.-]+$/.test(s.repo)){const b=el('a','Approve or reject on GitHub','btn');b.href=`https://github.com/${s.repo}/actions/workflows/paper.yml`;P.append(b,el('p','Choose Run workflow, then approve or reject. Only the owner can do this.','soft small'))}}
+ else add(P,el('p',ok?'Trade approved':'Nothing needs your decision','fig'),el('p',ok?`Your account moves to ${ok.target*100}% at the next trading day's close.`:'New proposals appear here.','soft'));
+ const T=$('trades');T.append(el('h3','Trade log'));if(!s.trades.length)T.append(el('p',"No trades yet. The first three fill at the next trading day's close.",'soft'));else{const t=el('table'),r=t.insertRow();['Date','Account','Invested','Amount'].forEach(x=>r.append(el('th',x)));s.trades.slice(-30).reverse().forEach(q=>{const r=t.insertRow();[day(q.d),A[q.account][0],q.target*100+'%',rs(q.amount)].forEach(x=>r.append(el('td',x)))});T.append(t)}
 }).catch(()=>{$('when').textContent='The record could not be loaded. Try again later.'});
 }</script></body></html>
