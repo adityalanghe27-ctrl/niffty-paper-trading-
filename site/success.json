@@ -90,7 +90,7 @@
    "trades": 1537,
    "won": 0.6265,
    "beat": 0.555,
-   "avg": 0.0945
+   "avg": 0.0942
   },
   {
    "year": 2024,
@@ -114,17 +114,5 @@
    "avg": 0.004
   }
  ],
- "live": [
-  {
-   "start": "2026-12-24",
-   "trades": 187,
-   "waiting": 187,
-   "open": 0,
-   "open_up": 0,
-   "finished": 0,
-   "won": 0,
-   "beat": 0,
-   "avg": null
-  }
- ]
+ "live": []
 }
