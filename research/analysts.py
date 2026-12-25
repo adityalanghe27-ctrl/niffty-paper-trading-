@@ -58,7 +58,7 @@ def trades(p, ix, s):
     i = ix.to_numpy()
     nifty = i[day] / i[s + 1] - 1 + 0.012 * (day - s - 1) / 252
     r = out * (1 - m.FEE) / (e * (1 + m.FEE)) - 1
-    return pd.DataFrame(dict(s=s, j=j, g=g[j], ret=r, beat=r > nifty, won=r > 0, stop=hit))
+    return pd.DataFrame(dict(s=s, j=j, g=g[j], ret=r, beat=r > nifty, won=r > 0, stop=hit, width=(e - stop) / e))
 
 
 def gap(t, col, k, n=2000):
