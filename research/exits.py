@@ -32,7 +32,7 @@ def outcome(p, H, ix, s, j, stop_k, target):
     i = ix.to_numpy()
     r = out * (1 - m.FEE) / (e * (1 + m.FEE)) - 1
     nifty = i[day] / i[s + 1] - 1 + 0.012 * (day - s - 1) / 252
-    return pd.DataFrame(dict(s=s, j=j, ret=r, beat=r > nifty, won=r > 0, nifty=nifty, width=(e - stop) / e))
+    return pd.DataFrame(dict(s=s, j=j, ret=r, beat=r > nifty, won=r > 0, nifty=nifty, width=(e - stop) / e, end=day))
 
 
 def main():
