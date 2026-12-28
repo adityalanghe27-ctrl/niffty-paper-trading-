@@ -1,0 +1,30 @@
+name: Leaders list, locked
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: Newest trading day, YYYY-MM-DD
+        required: true
+      cert:
+        description: One-time public certificate that locks the list
+        required: true
+permissions:
+  contents: read
+jobs:
+  rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install and check
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet -r requirements.txt
+          .venv/bin/python -m unittest -q tests/test_market.py tests/test_methods.py tests/test_leaders.py
+      - name: Rank and lock
+        env:
+          DAY: ${{ inputs.day }}
+          CERT: ${{ inputs.cert }}
+        run: |
+          .venv/bin/python research/leaders.py "$DAY"
+          cat leaders.pem

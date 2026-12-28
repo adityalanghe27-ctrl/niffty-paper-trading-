@@ -120,7 +120,8 @@ def account(q, ix, plan, first, last, slots, slip, hold=None, stop=None, target=
     return pd.Series(val, ix[first:last + 1]), traded / np.mean(val) / 2 / (len(val) / 252), n
 
 
-def plans(o, p, ix):
+def ranking(o, p, ix):
+    """Score of every share on every day, only for the 200 most traded, and which shares those are."""
     c = o["Close"].where(o["Close"] > 0).ffill(limit=5)
     val = (c * o["Volume"]).rolling(126, min_periods=110).median().where(pd.DataFrame(p["ok"], c.index, c.columns))
     big = (val.rank(axis=1, ascending=False) <= 200).to_numpy()
@@ -129,7 +130,11 @@ def plans(o, p, ix):
     for k in (126, 252):
         x = ((c.shift(21) / c.shift(k + 21 if k == 126 else k) - 1) / vol).where(big)
         z = z + x.sub(x.mean(axis=1), axis=0).div(x.std(axis=1), axis=0)
-    z = z.to_numpy()
+    return z.to_numpy(), big
+
+
+def plans(o, p, ix):
+    z, big = ranking(o, p, ix)
     Q = g.signs(o, p, ix)
     both = Q["Within 5% of its 1-year high"] & Q["Top fifth for strong, steady rise"] & p["ok"] & ~np.isnan(p["score"])
     up = (ix > ix.rolling(200).mean()).to_numpy()
