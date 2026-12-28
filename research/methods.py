@@ -153,6 +153,16 @@ def main():
                 R[w, name, cost] = yearly(v), lo
                 print(f"RESULT {w} | {name} | {cost} | a year {100*yearly(v):.1f} after tax {100*yearly(t):.1f} deepest fall {100*fall(v):.0f} lead over Nifty {100*lo:.1f} to {100*hi:.1f} turnover {turn:.1f}x sales {n}")
         R[w, "NIFTY"] = yearly(b)
+        if w == "since 2012":            # added after the first result, only to describe it: changes no choice
+            by = pd.DataFrame({"NIFTY": b} | {n: account(q, days, W[n][0], i, k, slip=COSTS["hard"], tax=0, **W[n][1])[0] for n in ("EQUAL", "LEADERS", "SAFE", "OLD")})
+            y = by.groupby(by.index.year).last()
+            y = y / y.shift(1).fillna(by.iloc[0]) - 1
+            for t, x in y.iterrows():
+                print("YEAR", t, " ".join(f"{n} {100*u:.0f}" for n, u in x.items()))
+            under = (by["LEADERS"] / by["NIFTY"]).pipe(lambda r: r / r.cummax() - 1)
+            print(f"BEHIND LEADERS fell behind the Nifty by up to {100*under.min():.0f}, lowest on {under.idxmin().date()}, now {100*under.iloc[-1]:.0f} from its best point")
+            v = by["LEADERS"]
+            print(f"FALL LEADERS lowest on {(v / v.cummax()).idxmin().date()}, top before it {v[:(v / v.cummax()).idxmin()].idxmax().date()}")
     good = {}
     for name in ("OLD", "NO EXITS", "LEADERS", "SLOW", "SAFE"):
         lead = [R[w, name, "hard"][0] - max(R[w, "NIFTY"], R[w, "EQUAL", "hard"][0]) for w in ("2012-2018", "since 2019")]
