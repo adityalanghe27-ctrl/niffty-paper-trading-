@@ -36,7 +36,7 @@ def suspects(open_, close):
 def listed(names, marks, ix):
     """Which suspect days have a split in Yahoo's list within 5 days. Also how many names could not be checked."""
     import yfinance as yf
-    out, failed = np.zeros_like(marks), 0
+    out, failed, have = np.zeros_like(marks), 0, 0
     for j in np.flatnonzero(marks.any(0)):
         try:
             s = yf.Ticker(names[j]).splits
@@ -44,10 +44,11 @@ def listed(names, marks, ix):
             failed += 1
             continue
         if len(s):
+            have += 1
             t = pd.to_datetime(s.index).tz_localize(None).normalize()
             for d in np.flatnonzero(marks[:, j]):
                 out[d, j] = (np.abs((t - ix[d]).days) <= 5).any()
-    return out, failed
+    return out, failed, have
 
 
 def trades(p, high, s, bad):
@@ -84,8 +85,8 @@ def main():
                          by_point={f"{x:.2f}": int((near(np.nan_to_num(p["open"] / pd.DataFrame(p["close"]).ffill(limit=5).shift(1).to_numpy()), np.array([x])) & fall & use).sum()) for x in RATIOS})
     print("COUNTS " + json.dumps(out), flush=True)
     marks = (fall | rise) & new & near_pool
-    yes, failed = listed(cols, marks, days)
-    print("LISTED " + json.dumps(dict(falls=int((yes & fall).sum()), rises=int((yes & rise).sum()), of=int(marks.sum()), names_failed=failed)), flush=True)
+    yes, failed, have = listed(cols, marks, days)
+    print("LISTED " + json.dumps(dict(falls=int((yes & fall).sum()), rises=int((yes & rise).sum()), of=int(marks.sum()), names_failed=failed, names=int(marks.any(0).sum()), names_with_a_split_list=have)), flush=True)
     cut = days.searchsorted(pd.Timestamp("2019-01-01"))
     high = o["High"].to_numpy(float)
     t = pd.concat(trades(p, high, int(s), fall | rise) for s in m.month_ends(days) if s >= cut - 1 and s + 1 + m.HOLD < len(days))
