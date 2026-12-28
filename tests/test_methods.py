@@ -46,6 +46,8 @@ class T(unittest.TestCase):
         for name in full:
             for s, v in part[name][0].items():
                 if s in full[name][0]: self.assertEqual(v, full[name][0][s])
+        a = [set(v[0]) for v in full["NO REPEAT"][0].values()]
+        self.assertTrue(all(not x & y for x, y in zip(a, a[1:])))
         self.assertTrue(any(len(v[0]) for v in full["LEADERS"][0].values()))
 
 

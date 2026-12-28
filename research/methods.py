@@ -11,6 +11,11 @@ same missing delisted companies, so beating it is the fairer sign of skill.
 Costs: 0.3% a side, plus 0.25% worse prices on both sides (normal) or 0.5% worse buying and 1% worse selling (hard). Cash earns 5%.
 Tax: 20% of each year's net realised gain, losses carried forward. Yardstick Nifty pays none until sold, shown before tax.
 
+Added later, when the owner asked for trades of one month (three ways to do it, fixed before their results were seen):
+RENEW      LEADERS top 20 each month: every trade ends after a month, and is renewed without selling only if the share is still in the top 20
+SELL ALL   the same, but everything is really sold and bought again each month
+NO REPEAT  the same, but a share just sold is not bought again the next month
+
 CHOSEN     best worst-period result among methods that, at HARD costs and before tax, beat BOTH yardsticks in BOTH periods.
 PROVEN     only if also the 90% range (six-month blocks) of its lead over the Nifty since 2012 is above zero.
 If none qualifies, no method is chosen. LEADERS with 10 and 30 shares is run only to see if the result depends on the number 20.
@@ -110,9 +115,15 @@ def plans(o, p, ix):
     two = {s: ([int(j) for j in np.argsort(-np.where(both[s], p["score"][s], -np.inf)) if both[s, j]][:10], None) for s in me}
     lead = lambda n, days: {s: (order(s)[:n], set(order(s)[:2 * n])) for s in days}
     every = {s: ([int(j) for j in np.flatnonzero(big[s])], set(np.flatnonzero(big[s]).tolist())) for s in six}
+    fresh, before = {}, set()
+    for s in me:
+        t = [j for j in order(s) if j not in before][:20]
+        fresh[s], before = (t, set()), set(t)
     safe = {s: (v if up[s] else ([], set())) for s, v in lead(20, me).items()}
     return {"OLD": (two, dict(slots=20, hold=m.HOLD, stop=5, target=.20)), "NO EXITS": (two, dict(slots=20, hold=m.HOLD)),
             "LEADERS": (lead(20, me), dict(slots=20)), "SLOW": (lead(20, six), dict(slots=20)), "SAFE": (safe, dict(slots=20)),
+            "RENEW": ({s: (order(s)[:20], set(order(s)[:20])) for s in me}, dict(slots=20)),
+            "SELL ALL": ({s: (order(s)[:20], set()) for s in me}, dict(slots=20)), "NO REPEAT": (fresh, dict(slots=20)),
             "EQUAL": (every, dict(slots=200)), "leaders 10": (lead(10, me), dict(slots=10)), "leaders 30": (lead(30, me), dict(slots=30))}
 
 
@@ -154,7 +165,7 @@ def main():
                 print(f"RESULT {w} | {name} | {cost} | a year {100*yearly(v):.1f} after tax {100*yearly(t):.1f} deepest fall {100*fall(v):.0f} lead over Nifty {100*lo:.1f} to {100*hi:.1f} turnover {turn:.1f}x sales {n}")
         R[w, "NIFTY"] = yearly(b)
         if w == "since 2012":            # added after the first result, only to describe it: changes no choice
-            by = pd.DataFrame({"NIFTY": b} | {n: account(q, days, W[n][0], i, k, slip=COSTS["hard"], tax=0, **W[n][1])[0] for n in ("EQUAL", "LEADERS", "SAFE", "OLD")})
+            by = pd.DataFrame({"NIFTY": b} | {n: account(q, days, W[n][0], i, k, slip=COSTS["hard"], tax=0, **W[n][1])[0] for n in ("EQUAL", "LEADERS", "RENEW", "SELL ALL", "NO REPEAT", "OLD")})
             y = by.groupby(by.index.year).last()
             y = y / y.shift(1).fillna(by.iloc[0]) - 1
             for t, x in y.iterrows():
@@ -164,7 +175,7 @@ def main():
             v = by["LEADERS"]
             print(f"FALL LEADERS lowest on {(v / v.cummax()).idxmin().date()}, top before it {v[:(v / v.cummax()).idxmin()].idxmax().date()}")
     good = {}
-    for name in ("OLD", "NO EXITS", "LEADERS", "SLOW", "SAFE"):
+    for name in ("OLD", "NO EXITS", "LEADERS", "SLOW", "SAFE", "RENEW", "SELL ALL", "NO REPEAT"):
         lead = [R[w, name, "hard"][0] - max(R[w, "NIFTY"], R[w, "EQUAL", "hard"][0]) for w in ("2012-2018", "since 2019")]
         print(f"CHECK {name}: lead over the better yardstick at hard costs {100*lead[0]:.1f} and {100*lead[1]:.1f}")
         if min(lead) > 0:
