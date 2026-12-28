@@ -9,3 +9,13 @@ From the independent review of 25 December 2026. Items leave this list only when
 5. Average the result over 20 start days, and publish a range for the yearly return.
 6. Find price history that includes delisted companies. Until then, never claim that a rule beats the Nifty 50.
 7. After 1 to 4, rerun the odds, possibilities and entry tables.
+
+## Leaders practice account (fake money), decided 28 December 2026
+
+Chosen method: GOOD 3 in `research/methods.py`. These rules are fixed before the first trade.
+
+- List: `research/leaders_open.sh DAY FILE` on the last trading day of each month, after the close.
+- Buy the top 20 at the next trading day's close, equal money in each.
+- Monthly look: sell a share that has left the top 40. At its third look, sell it unless it is in the top 20, which starts a new trade.
+- Costs: 0.3% a side, plus 0.5% worse buying and 1% worse selling prices. Compare with the Nifty 50 over the same days.
+- Tested since 2012 at these costs: 21.0% a year before tax, deepest fall 48%. Not proven: the range of its lead over the Nifty includes zero, and delisted companies are missing.
