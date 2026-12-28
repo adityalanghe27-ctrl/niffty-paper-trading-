@@ -40,6 +40,17 @@ class T(unittest.TestCase):
         self.assertAlmostEqual(z.account(q, ix, {5: ([0], {0})}, 0, 59, 1, (0, 0), tax=0)[0].iloc[-1], 1 / (1 + m.FEE))
         self.assertAlmostEqual(z.account(q, ix, {5: ([1], {1})}, 0, 59, 1, (0, 0), tax=0)[0].iloc[-1], .5 / (1 + m.FEE))
 
+    def test_good_rules_by_hand(self):
+        ix, o = flat(k=4)
+        for x in ("Open", "High", "Low", "Close"): o[x].iloc[8:, 1] = 90
+        q = z.clean(o) | {"atr": np.full((60, 4), 2.)}
+        looks = [5, 15, 25, 35, 45]                       # share 0 stays top 20, 1 stays good at a loss, 2 leaves the top 40 at the first look
+        plan = {s: ([0, 1, 2] if s == 5 else [0], {0, 1, 2} if s == 5 else {0, 1}) for s in looks}
+        run = lambda good: z.account(q, ix, plan, 0, 59, 4, (0, 0), tax=0, good=good)[2]
+        self.assertEqual(run("3"), 2)                     # 2 at look 1, 1 at look 3, 0 goes on
+        self.assertEqual(run("GAIN"), 6)                  # flat price is no gain: 0 is sold at all 4 looks (and bought again), 1 and 2 at the first
+        self.assertEqual(run("STOP"), 3)                  # 0 is sold at look 3 and bought back a month later
+
     def test_plans_use_no_future_prices(self):
         o = fake(k=40, seed=5); ix = o["Close"].mean(axis=1); full = z.plans(o, m.prepare(o), ix)
         o2 = {k: v.iloc[:700] for k, v in o.items()}; part = z.plans(o2, m.prepare(o2), ix.iloc[:700])

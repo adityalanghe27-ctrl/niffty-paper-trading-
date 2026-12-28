@@ -16,6 +16,12 @@ RENEW      LEADERS top 20 each month: every trade ends after a month, and is ren
 SELL ALL   the same, but everything is really sold and bought again each month
 NO REPEAT  the same, but a share just sold is not bought again the next month
 
+Added after that, for the owner's rule "keep a good trade 2 to 3 months, otherwise sell after 1 month" (fixed before seeing results).
+Good = still in the top 40 at the monthly look. At the third monthly look:
+GOOD 3     it ends, but goes on as a new trade without selling if it is in the top 20 again
+GOOD STOP  it is always sold, and not bought back that month
+GOOD GAIN  GOOD 3, but good also means that the price is above the buying price
+
 CHOSEN     best worst-period result among methods that, at HARD costs and before tax, beat BOTH yardsticks in BOTH periods.
 PROVEN     only if also the 90% range (six-month blocks) of its lead over the Nifty since 2012 is above zero.
 If none qualifies, no method is chosen. LEADERS with 10 and 30 shares is run only to see if the result depends on the number 20.
@@ -39,17 +45,32 @@ def clean(o):
     return {x: (o[x] * k).to_numpy(float) for x in ("Open", "High", "Low")} | {"Close": (c * k).to_numpy(float), "Last": (f * k).to_numpy(float)}
 
 
-def account(q, ix, plan, first, last, slots, slip, hold=None, stop=None, target=None, tax=TAX):
+def account(q, ix, plan, first, last, slots, slip, hold=None, stop=None, target=None, tax=TAX, good=None):
     """Daily account value. plan[s] = (shares to buy in order, shares allowed to stay) from day s, traded at the close of s + 1."""
     O, H, L, C, P = (q[k] for k in ("Open", "High", "Low", "Close", "Last"))
     inn, out = (1 + slip[0]) * (1 + m.FEE), (1 - slip[1]) * (1 - m.FEE)
     cash, held, val, traded, year, carry, n = 1., {}, [], 0., 0., 0., 0
+    looks = {}       # monthly looks since a trade began, used only by the "good" rules
+
+    def stays(j, d, buy, stay):
+        if not good:
+            return j in stay
+        looks[j] = looks.get(j, 0) + 1
+        if looks[j] >= 3:
+            if good != "STOP" and j in buy:
+                looks[j] = 0
+                held[j][2] = P[d, j]            # a new trade starts at today's price
+                return True
+            return False
+        return j in stay and (good != "GAIN" or P[d, j] > held[j][2])
+
     seen = np.where(np.isnan(C), -1, np.arange(len(C))[:, None])
     seen = np.maximum.accumulate(seen, 0)
 
     def sell(j, net):
         nonlocal cash, year, traded, n
         h = held.pop(j)
+        looks.pop(j, None)
         cash += h[0] * net
         traded += h[0] * net
         year += h[0] * net - h[1]
@@ -72,8 +93,11 @@ def account(q, ix, plan, first, last, slots, slip, hold=None, stop=None, target=
         if d - 1 in plan and d < last:
             buy, stay = plan[d - 1]
             if stay is not None:
-                for j in [j for j in held if j not in stay and not np.isnan(C[d, j])]:
+                gone = [j for j in list(held) if not np.isnan(C[d, j]) and not stays(j, d, buy, stay)]
+                for j in gone:
                     sell(j, C[d, j] * out)
+                if good == "STOP":
+                    buy = [j for j in buy if j not in gone]
             total = cash + sum(h[0] * P[d, j] for j, h in held.items())
             for j in buy:
                 if len(held) >= slots:
@@ -85,7 +109,7 @@ def account(q, ix, plan, first, last, slots, slip, hold=None, stop=None, target=
                     break
                 cash -= x
                 traded += x
-                held[j] = (x / (C[d, j] * inn), x, C[d, j], d, C[d, j] - stop * q["atr"][d - 1, j] if stop else 0)
+                held[j] = [x / (C[d, j] * inn), x, C[d, j], d, C[d, j] - stop * q["atr"][d - 1, j] if stop else 0]
         if d == last or ix[d].year != ix[d + 1].year:
             if tax:
                 gain = year + carry
@@ -124,7 +148,8 @@ def plans(o, p, ix):
             "LEADERS": (lead(20, me), dict(slots=20)), "SLOW": (lead(20, six), dict(slots=20)), "SAFE": (safe, dict(slots=20)),
             "RENEW": ({s: (order(s)[:20], set(order(s)[:20])) for s in me}, dict(slots=20)),
             "SELL ALL": ({s: (order(s)[:20], set()) for s in me}, dict(slots=20)), "NO REPEAT": (fresh, dict(slots=20)),
-            "EQUAL": (every, dict(slots=200)), "leaders 10": (lead(10, me), dict(slots=10)), "leaders 30": (lead(30, me), dict(slots=30))}
+            "GOOD 3": (lead(20, me), dict(slots=20, good="3")), "GOOD STOP": (lead(20, me), dict(slots=20, good="STOP")),
+            "GOOD GAIN": (lead(20, me), dict(slots=20, good="GAIN")), "EQUAL": (every, dict(slots=200)), "leaders 10": (lead(10, me), dict(slots=10)), "leaders 30": (lead(30, me), dict(slots=30))}
 
 
 yearly = lambda v: (v.iloc[-1] / v.iloc[0]) ** (252 / (len(v) - 1)) - 1
@@ -165,7 +190,7 @@ def main():
                 print(f"RESULT {w} | {name} | {cost} | a year {100*yearly(v):.1f} after tax {100*yearly(t):.1f} deepest fall {100*fall(v):.0f} lead over Nifty {100*lo:.1f} to {100*hi:.1f} turnover {turn:.1f}x sales {n}")
         R[w, "NIFTY"] = yearly(b)
         if w == "since 2012":            # added after the first result, only to describe it: changes no choice
-            by = pd.DataFrame({"NIFTY": b} | {n: account(q, days, W[n][0], i, k, slip=COSTS["hard"], tax=0, **W[n][1])[0] for n in ("EQUAL", "LEADERS", "RENEW", "SELL ALL", "NO REPEAT", "OLD")})
+            by = pd.DataFrame({"NIFTY": b} | {n: account(q, days, W[n][0], i, k, slip=COSTS["hard"], tax=0, **W[n][1])[0] for n in ("EQUAL", "LEADERS", "RENEW", "GOOD 3", "GOOD STOP", "GOOD GAIN", "OLD")})
             y = by.groupby(by.index.year).last()
             y = y / y.shift(1).fillna(by.iloc[0]) - 1
             for t, x in y.iterrows():
@@ -175,7 +200,7 @@ def main():
             v = by["LEADERS"]
             print(f"FALL LEADERS lowest on {(v / v.cummax()).idxmin().date()}, top before it {v[:(v / v.cummax()).idxmin()].idxmax().date()}")
     good = {}
-    for name in ("OLD", "NO EXITS", "LEADERS", "SLOW", "SAFE", "RENEW", "SELL ALL", "NO REPEAT"):
+    for name in ("OLD", "NO EXITS", "LEADERS", "SLOW", "SAFE", "RENEW", "SELL ALL", "NO REPEAT", "GOOD 3", "GOOD STOP", "GOOD GAIN"):
         lead = [R[w, name, "hard"][0] - max(R[w, "NIFTY"], R[w, "EQUAL", "hard"][0]) for w in ("2012-2018", "since 2019")]
         print(f"CHECK {name}: lead over the better yardstick at hard costs {100*lead[0]:.1f} and {100*lead[1]:.1f}")
         if min(lead) > 0:
