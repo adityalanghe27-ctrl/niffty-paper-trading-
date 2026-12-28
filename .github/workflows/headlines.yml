@@ -1,7 +1,9 @@
 name: Headlines
 on:
   schedule:
-    - cron: "3,18,33,48 * * * *"   # every 15 minutes; GitHub can start late when it is busy
+    # GitHub often starts these hours late, so each run stays on and collects every 15 minutes.
+    # One more run waits in line and takes over when this one ends.
+    - cron: "3,18,33,48 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,20 +13,35 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v6
         with:
           ref: ${{ github.event.repository.default_branch }}
-      - name: Collect
+      - name: Test
+        run: python3 -m unittest -q tests/test_headlines.py
+      - name: Collect every 15 minutes, saving to the news branch, which only ever holds the newest file
+        env:
+          ROUNDS: 22      # 22 rounds, 15 minutes apart: about 5 hours 15 minutes
+          EVERY: 900
         run: |
-          python3 -m unittest -q tests/test_headlines.py
-          mkdir /tmp/out
-          python3 research/headlines.py /tmp/out/headlines.json
-      - name: Save to the news branch, which only ever holds the newest file
-        run: |
-          B=$(git hash-object -w /tmp/out/headlines.json)
-          T=$(printf '100644 blob %s\theadlines.json\n' "$B" | git mktree)
           export GIT_AUTHOR_NAME="github-actions[bot]" GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
           export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
-          git push --force origin "$(git commit-tree "$T" -m 'Newest headlines'):refs/heads/news"
+          OUT=$(mktemp -d)
+          round() {
+            rm -f "$OUT/headlines.json"
+            timeout 240 python3 research/headlines.py "$OUT/headlines.json" &&
+            B=$(git hash-object -w "$OUT/headlines.json") &&
+            T=$(printf '100644 blob %s\theadlines.json\n' "$B" | git mktree) &&
+            C=$(git commit-tree "$T" -m 'Newest headlines') &&
+            timeout 60 git push --force origin "$C:refs/heads/news"
+          }
+          START=$(date +%s); GOOD=0
+          for ((n = 1; n <= ROUNDS; n++)); do
+            echo "Round $n of $ROUNDS, $(date -u +%H:%M) UTC"
+            if round; then GOOD=$((GOOD + 1)); else echo "::warning::Round $n failed. The last headlines were kept."; fi
+            LEFT=$((START + n * EVERY - $(date +%s)))
+            if ((n < ROUNDS && LEFT > 0)); then sleep "$LEFT"; fi
+          done
+          echo "$GOOD of $ROUNDS rounds worked"
+          ((GOOD > 0))
