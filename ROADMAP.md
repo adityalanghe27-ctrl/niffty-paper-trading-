@@ -19,3 +19,5 @@ Chosen method: GOOD 3 in `research/methods.py`. These rules are fixed before the
 - Monthly look: sell a share that has left the top 40. At its third look, sell it unless it is in the top 20, which starts a new trade.
 - Costs: 0.3% a side, plus 0.5% worse buying and 1% worse selling prices. Compare with the Nifty 50 over the same days.
 - Tested since 2012 at these costs: 21.0% a year before tax, deepest fall 48%. Not proven: the range of its lead over the Nifty includes zero, and delisted companies are missing.
+- Tested 31 December 2026 (`research/crash.py`): skipping shares that are crashing. NOT adopted: both rules earned less in 2012-2018 (-0.50 and -0.40 points a year) and more since 2019 (+1.05 and +0.49). The rules stay as they are.
+- The same test gives slightly different past results when prices are downloaded again (GOOD 3 in 2012-2018: 20.2% on 28 December, 19.7% on 31 December). Differences of about half a point mean nothing.
